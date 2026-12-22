@@ -136,6 +136,22 @@ public static void prefixSum(int number[]){   // in prefix we stores sum till i 
     System.out.println("Maximum subArrray sum is: " + maxSum);
 }
 
+public static void kadanes(int number[]){
+
+    int maxSum = Integer.MIN_VALUE;
+    int currSum = 0;
+
+    for(int i=0; i<number.length; i++){
+        currSum = currSum + number[i];
+        if(currSum < 0){  // if currSumm is negative so store 0 in currSum.
+            currSum = 0;
+        }
+        maxSum = Math.max(currSum, maxSum);
+    }
+    System.out.println("Maximum subarray  sum is: " + maxSum);
+}
+
+
 
     public static void main(String args[]){
         int number[] = {2, 4, 6, 8, 10}; //
@@ -163,7 +179,8 @@ public static void prefixSum(int number[]){   // in prefix we stores sum till i 
 
         // printPairs(number);
         // printSubArrays(number);
-        prefixSum(number);
+        // prefixSum(number);
+        kadanes(number);
 
     }
 }
