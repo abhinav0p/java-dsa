@@ -40,20 +40,37 @@
 
 public class arrayCC{
 
+
+  public static boolean containDuplicate(int num[]){  // Brute force approach
+    for(int i=0; i<num.length; i++){
+      for(int j=i+1; j<num.length; j++){
+        if(num[i] == num[j]){
+          return true;
+        }
+      }
+      
+    }
+    return false;
+    
+  }
+
+
   public static void update(int marks[]){  // here we updated the Marks , which was in main function. boz array uses pass-by-reference.
     for(int i=0; i<marks.length; i++){
       marks[i] = marks[i] + 1;
     }
   }
   public static void main(String[] args) {
-      int marks[] = {96, 95, 92};
-      update(marks);
+     // int marks[] = {96, 95, 92};
+      // update(marks);
 
-      for(int i=0; i<marks.length; i++){
-        System.out.print(marks[i] +" ");
-      }
-      System.out.println();
+      // for(int i=0; i<marks.length; i++){
+      //   System.out.print(marks[i] +" ");
+      // }
+      // System.out.println();
 
 
+      int num[] = {1,1,2,3,4,7,5};
+      System.out.println(containDuplicate(num));
   }
 }
